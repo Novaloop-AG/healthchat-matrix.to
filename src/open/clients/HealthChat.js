@@ -99,7 +99,10 @@ export class HealthChat {
     }
 
     canInterceptMatrixToLinks(platform) {
-        return platform === Platform.Android;
+        // We hand out a custom healthchat:// scheme rather than an https link the OS
+        // auto-intercepts on this domain, so always show an explicit "Continue" button
+        // (consistent across platforms) instead of jumping to the install screen.
+        return false;
     }
 
     getPreferredWebInstance(link) {

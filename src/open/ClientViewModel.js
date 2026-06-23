@@ -29,12 +29,9 @@ function getMatchingPlatforms(client, supportedPlatforms) {
 export class ClientViewModel extends ViewModel {
     constructor(options) {
         super(options);
-        const {client, link, pickClient} = options;
+        const {client, link} = options;
         this._client = client;
         this._link = link;
-        this._pickClient = pickClient;
-        // to provide "choose other client" button after calling pick()
-        this._clientListViewModel = null;
         this._update();
     }
 
@@ -42,8 +39,7 @@ export class ClientViewModel extends ViewModel {
         const matchingPlatforms = getMatchingPlatforms(this._client, this.platforms);
         this._webPlatform = matchingPlatforms.find(p => isWebPlatform(p));
         this._nativePlatform = matchingPlatforms.find(p => !isWebPlatform(p));
-        const preferredPlatform = matchingPlatforms.find(p => p === this.preferences.platform);
-        this._proposedPlatform = preferredPlatform || this._nativePlatform || this._webPlatform;
+        this._proposedPlatform = this._nativePlatform || this._webPlatform;
 
         this.openActions = this._createOpenActions();
         this.installActions = this._createInstallActions();
@@ -70,8 +66,6 @@ export class ClientViewModel extends ViewModel {
                 url: proposedDeepLink,
                 primary: true,
                 activated: () => {
-                    this._pickClient(this._client);
-                    this.preferences.setClient(this._client.id, this._proposedPlatform);
                     // only show install screen if we tried to open a native deeplink
                     if (this._showOpen && this._proposedPlatform === this._nativePlatform) {
                         this._showOpen = false;
@@ -102,7 +96,7 @@ export class ClientViewModel extends ViewModel {
                     url: installLink.createInstallURL(this._link),
                     kind: installLink.channelId,
                     primary: true,
-                    activated: () => this.preferences.setClient(this._client.id, this._nativePlatform),
+                    activated: () => {},
                 };
             });
             actions.push(...nativeActions);
@@ -117,11 +111,7 @@ export class ClientViewModel extends ViewModel {
                     label: webLabel,
                     url: webDeepLink,
                     kind: "open-in-web",
-                    activated: () => {
-                        if (!this.hasPreferredWebInstance) {
-                            this.preferences.setClient(this._client.id, this._webPlatform);
-                        }
-                    },
+                    activated: () => {},
                 });
             }
         }
@@ -211,29 +201,5 @@ export class ClientViewModel extends ViewModel {
             textPlatforms.push("iOS");
         }
         return textPlatforms;
-    }
-
-    pick(clientListViewModel) {
-        this._clientListViewModel = clientListViewModel;
-        this.emitChange();
-    }
-
-    // whether or not we are only showing this client (in open or install stage)
-    get showBack() {
-        return !!this._clientListViewModel;
-    }
-
-    back() {
-        if (this._clientListViewModel) {
-            const vm = this._clientListViewModel;
-            this._clientListViewModel = null;
-            // clear the client preference so we default back to to native link if any
-            // in the list with all clients, and also if we refresh, we get the list with
-            // all clients rather than having our "change client" click reverted.
-            this.preferences.setClient(undefined, undefined);
-            this._update();
-            this.emitChange();
-            vm.showAll();
-        }
     }
 }

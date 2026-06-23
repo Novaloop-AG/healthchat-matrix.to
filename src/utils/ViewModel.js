@@ -64,7 +64,6 @@ export class ViewModel extends EventEmitter {
     get origin() { return this._options.origin; }
     get openLink() { return this._options.openLink; }
     get platforms() { return this._options.platforms; }
-    get preferences() { return this._options.preferences; }
 
     childOptions(options = {}) {
         return Object.assign({
@@ -72,7 +71,6 @@ export class ViewModel extends EventEmitter {
             origin: this.origin,
             openLink: this.openLink,
             platforms: this.platforms,
-            preferences: this.preferences,
         }, options);
     }
 }

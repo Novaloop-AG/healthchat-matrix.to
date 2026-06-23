@@ -67,7 +67,6 @@ class OpenClientView extends TemplateView {
     render(t, vm) {
         return t.div({className: "OpenClientView"}, [
             ...vm.openActions.map(a => renderAction(t, a)),
-            showBack(t, vm),
         ]);
     }
 }
@@ -106,17 +105,8 @@ class InstallClientView extends TemplateView {
             children.push(t.p([`If you already have ${vm.name} installed, you can `, openItHere, "."]))
         }
 
-        children.push(showBack(t, vm));
-
         return t.div({className: "InstallClientView"}, children);
     }
-}
-
-function showBack(t, vm) {
-    return t.p({className: {caption: true, "back": true, hidden: vm => !vm.showBack}}, [
-        `Continue with ${vm.name} · `,
-        t.button({className: "text", onClick: () => vm.back()}, "Change"),
-    ]);
 }
 
 function renderAction(t, a) {

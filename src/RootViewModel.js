@@ -32,9 +32,6 @@ export class RootViewModel extends ViewModel {
         this.loadServerPolicyViewModel = null;
         this.invalidUrlViewModel = null;
         this.showDisclaimer = false;
-        this.preferences.on("canClear", () => {
-            this.emitChange();
-        });
     }
 
     _updateChildVMs(newLink, oldLink) {
@@ -85,14 +82,5 @@ export class RootViewModel extends ViewModel {
             }));
         }
         this.emitChange();
-    }
-
-    clearPreferences() {
-        this.preferences.clear();
-        this._updateChildVMs();
-    }
-
-    get hasPreferences() {
-        return this.preferences.canClear;
     }
 }

@@ -17,7 +17,6 @@ limitations under the License.
 import {xhrRequest} from "./utils/xhr.js";
 import {RootViewModel} from "./RootViewModel.js";
 import {RootView} from "./RootView.js";
-import {Preferences} from "./Preferences.js";
 import {guessApplicablePlatforms} from "./Platform.js";
 
 export async function main(container) {
@@ -25,7 +24,6 @@ export async function main(container) {
         request: xhrRequest,
         openLink: url => location.href = url,
         platforms: guessApplicablePlatforms(navigator.userAgent, navigator.platform),
-        preferences: new Preferences(window.localStorage),
         origin: location.origin,
     });
     vm.updateHash(decodeURIComponent(location.hash));

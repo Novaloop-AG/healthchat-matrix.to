@@ -33,8 +33,6 @@ export class RootView extends TemplateView {
                 t.p(t.img({src: "images/healthchat-logo.png"})),
                 t.p(["This invite uses ", externalLink(t, "https://healthchat.ch", "HealthChat"), ", secure communication for healthcare."]),
                 t.ul({className: "links"}, [
-                    t.li({className: {hidden: vm => !vm.hasPreferences}},
-                        t.button({className: "text", onClick: () => vm.clearPreferences()}, "Clear preferences")),
                     t.li(t.a({href: "#/disclaimer/"}, "Disclaimer")),
                 ])
             ])
