@@ -1,0 +1,6 @@
+node_modules
+build
+*.tar.gz
+.git
+.idea
+.DS_Store
