@@ -61,15 +61,22 @@ async function build() {
     await assets.write(`bundle.css`, await buildCss("css/main.css", targetDir, assets));
     await assets.writeUnhashed(".well-known/apple-app-site-association", buildAppleAssociatedAppsFile(createClients()));
     await assets.writeUnhashed("index.html", await buildHtml(assets));
-    await assets.writeUnhashed("img/matrix-badge.svg", await fs.readFile(path.join(projectDir, "images-nohash/matrix-badge.svg")));
+    await assets.writeUnhashed("img/healthchat-badge.svg", await fs.readFile(path.join(projectDir, "images-nohash/healthchat-badge.svg")));
     const globalHash = assets.hashForAll();
-    console.log(`built matrix.to ${version} (${globalHash}) successfully with ${assets.size} files`);
+    console.log(`built healthchat-matrix.to ${version} (${globalHash}) successfully with ${assets.size} files`);
 }
 
 async function buildHtml(assets) {
     const devHtml = await fs.readFile(path.join(projectDir, "index.html"), "utf8");
     const doc = cheerio.load(devHtml);
     doc("link[rel=stylesheet]").attr("href", assets.resolve(`bundle.css`));
+    // rewrite static asset refs in the html head to their content-hashed paths
+    const faviconPath = assets.resolve("images/favicon.png");
+    doc("link[rel=icon]").attr("href", faviconPath);
+    doc("link[rel=apple-touch-icon]").attr("href", faviconPath);
+    const ogImagePath = assets.resolve("images/healthchat-og.png");
+    doc('meta[property="og:image"]').attr("content", ogImagePath);
+    doc('meta[property="twitter:image"]').attr("content", ogImagePath);
     const mainScripts = [
         // this is needed to avoid hitting https://github.com/facebook/regenerator/issues/378
         // which prevents the whole bundle to load, as our CSP headers don't allow unsafe-eval
@@ -163,13 +170,7 @@ async function buildCss(entryPath, targetDir, assets) {
 }
 
 async function removeDirIfExists(targetDir) {
-    try {
-        await fs.rmdir(targetDir, {recursive: true});
-    } catch (err) {
-        if (err.code !== "ENOENT") {
-            throw err;
-        }
-    }
+    await fs.rm(targetDir, {recursive: true, force: true});
 }
 
 async function copyFolder(srcRoot, dstRoot, filter = null, assets = null) {

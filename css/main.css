@@ -26,9 +26,9 @@ limitations under the License.
     --foreground: #000000;
     --font: #333333;
     --grey: #666666;
-    --accent: #0098d4;
+    --accent: #1f4d85;
     --error: #d6001c;
-    --link: #0098d4;
+    --link: #1f4d85;
     --borders: #f4f4f4;
     --lightgrey: #E6E6E6;
     --spinner-stroke-size: 2px;
@@ -70,7 +70,7 @@ body,
 button,
 input,
 textarea {
-    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-family: "Century Gothic", "Futura", "Trebuchet MS", "Arial", sans-serif;
     font-style: normal;
 }
 
@@ -119,6 +119,11 @@ input[type="checkbox"], input[type="radio"] {
         border-radius: unset;
         box-shadow: unset;
     }
+}
+
+.footer img {
+    height: 56px;
+    width: auto;
 }
 
 .footer .links li:not(:first-child) {

@@ -22,7 +22,7 @@ export class CreateLinkView extends TemplateView {
     render(t, vm) {
         const link = t.a({href: vm => vm.linkUrl}, vm => vm.linkUrl);
         return t.div({className: "CreateLinkView card"}, [
-            t.h1("Create shareable links to Matrix rooms, users or messages without being tied to any app"),
+            t.h1("Create shareable links to HealthChat rooms, users or messages"),
             t.form({action: "#", onSubmit: evt => this._onSubmit(evt)}, [
                 t.div(t.input({
                     className: "fullwidth large",

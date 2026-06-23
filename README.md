@@ -1,25 +1,25 @@
-# Matrix.to
+# HealthChat matrix.to
 
-Matrix.to is a simple url redirection service for the Matrix.org ecosystem
-which lets users share links to matrix entities without being tied to a
-specific app.
+This is HealthChat's fork of [matrix.to](https://github.com/matrix-org/matrix.to),
+a simple url redirection service that lets users share links to chat rooms, users
+and messages and open them in the HealthChat apps (web, iOS, Android, desktop).
 Stylistically it serves as a landing page for rooms and communities.
 
-## How can I put a badge on my website linking to my matrix room?
+## How can I put a badge on my website linking to my HealthChat room?
 
-You can use the badge image we've put up at https://matrix.to/img/matrix-badge.svg, and use it in a link like this:
+You can use the badge image served at `/img/healthchat-badge.svg`, and use it in a link like this:
 
-[![Chat on Matrix](https://matrix.to/img/matrix-badge.svg)](https://matrix.to/#/#matrix.to:matrix.org)
+[![Chat on HealthChat](https://app.healthchat.ch/img/healthchat-badge.svg)](https://app.healthchat.ch/#/#room:healthchat.ch)
 
 You can use this Markdown:
 ```md
-[![Chat on Matrix](https://matrix.to/img/matrix-badge.svg)](https://matrix.to/#/#matrix.to:matrix.org)
+[![Chat on HealthChat](https://app.healthchat.ch/img/healthchat-badge.svg)](https://app.healthchat.ch/#/#room:healthchat.ch)
 ```
 
 Or this HTML:
 
 ```html
-<a href="https://matrix.to/#/#matrix.to:matrix.org" rel="noopener" target="_blank"><img src="https://matrix.to/img/matrix-badge.svg" alt="Chat on Matrix"></a>
+<a href="https://app.healthchat.ch/#/#room:healthchat.ch" rel="noopener" target="_blank"><img src="https://app.healthchat.ch/img/healthchat-badge.svg" alt="Chat on HealthChat"></a>
 ```
 
 to show the badge.

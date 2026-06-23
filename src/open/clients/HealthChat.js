@@ -15,24 +15,20 @@ limitations under the License.
 */
 
 import {Maturity, Platform, LinkKind,
-    FDroidLink, AppleStoreLink, PlayStoreLink, WebsiteLink} from "../types.js";
+    AppleStoreLink, PlayStoreLink, WebsiteLink} from "../types.js";
 
 const trustedWebInstances = [
-    "app.element.io",   // first one is the default one
-    "develop.element.io",
-    "chat.fedoraproject.org",
-    "chat.fosdem.org",
-    "chat.mozilla.org",
-    "webchat.kde.org",
-    "app.gitter.im",
-    "chat.blender.org",
+    "app.healthchat.ch",   // first one is the default one
 ];
 
+// Custom URL scheme the HealthChat native apps register to open permalinks.
+const CUSTOM_SCHEME = "healthchat://";
+
 /**
- * Information on how to deep link to a given matrix client.
+ * Information on how to deep link to the HealthChat client.
  */
-export class Element {
-    get id() { return "element.io"; }
+export class HealthChat {
+    get id() { return "healthchat.ch"; }
 
     get platforms() {
         return [
@@ -42,20 +38,16 @@ export class Element {
         ];
     }
 
-    get icon() { return "images/client-icons/element.svg"; }
-    get appleAssociatedAppId() { 
+    get icon() { return "images/client-icons/healthchat.png"; }
+    get appleAssociatedAppId() {
         return [
-            "7J4U792NQT.im.vector.app",
-            "7J4U792NQT.io.element.elementx",
-            "7J4U792NQT.io.element.elementx.nightly",
-            "7J4U792NQT.io.element.elementx.pr",
-            "7J4U792NQT.io.element.enterprise"
-        ]; 
+            "6G37K72W82.ch.healthchat.element"
+        ];
     }
-    get name() {return "Element"; }
-    get description() { return 'Fully-featured Matrix client, used by millions.'; }
-    get homepage() { return "https://element.io"; }
-    get author() { return "Element"; }
+    get name() { return "HealthChat"; }
+    get description() { return 'Secure communication for healthcare.'; }
+    get homepage() { return "https://healthchat.ch"; }
+    get author() { return "HealthChat"; }
     getMaturity(platform) { return Maturity.Stable; }
 
     getDeepLink(platform, link) {
@@ -81,17 +73,17 @@ export class Element {
 
         const isWebPlatform = platform === Platform.DesktopWeb || platform === Platform.MobileWeb;
         if (isWebPlatform || platform === Platform.iOS) {
+            // iOS uses the universal link: the app intercepts app.healthchat.ch when
+            // installed (applinks entitlement), and falls back to the web app otherwise.
             let instanceHost = trustedWebInstances[0];
-            // we use app.element.io which iOS will intercept, but it likely won't intercept any other trusted instances
-            // so only use a preferred web instance for true web links.
             if (isWebPlatform && trustedWebInstances.includes(link.webInstances[this.id])) {
                 instanceHost = link.webInstances[this.id];
             }
             return `https://${instanceHost}/#/${fragmentPath}`;
         } else if (platform === Platform.Linux || platform === Platform.Windows || platform === Platform.macOS) {
-            return `element://vector/webapp/#/${fragmentPath}`;
+            return `${CUSTOM_SCHEME}vector/webapp/#/${fragmentPath}`;
         } else {
-            return `element://${fragmentPath}`;
+            return `${CUSTOM_SCHEME}${fragmentPath}`;
         }
     }
 
@@ -99,9 +91,10 @@ export class Element {
     getCopyString(platform, link) {}
     getInstallLinks(platform) {
         switch (platform) {
-            case Platform.iOS: return [new AppleStoreLink('element-x-secure-chat-call', 'id1631335820')];
-            case Platform.Android: return [new PlayStoreLink('io.element.android.x'), new FDroidLink('io.element.android.x')];
-            default: return [new WebsiteLink("https://element.io/download")];
+            case Platform.iOS: return [new AppleStoreLink('healthchat', 'id6743060078')];
+            case Platform.Android: return [new PlayStoreLink('ch.healthchat.element')];
+            // TODO: point at a dedicated HealthChat desktop download page once available.
+            default: return [new WebsiteLink("https://app.healthchat.ch")];
         }
     }
 
