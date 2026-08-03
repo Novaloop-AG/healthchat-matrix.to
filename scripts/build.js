@@ -60,6 +60,7 @@ async function build() {
     await assets.write(`bundle.js`, await buildJs("src/main.js", assets, ["src/polyfill.js"]));
     await assets.write(`bundle.css`, await buildCss("css/main.css", targetDir, assets));
     await assets.writeUnhashed(".well-known/apple-app-site-association", buildAppleAssociatedAppsFile(createClients()));
+    await assets.writeUnhashed(".well-known/assetlinks.json", buildAndroidAssetLinksFile(createClients()));
     await assets.writeUnhashed("index.html", await buildHtml(assets));
     await assets.writeUnhashed("img/healthchat-badge.svg", await fs.readFile(path.join(projectDir, "images-nohash/healthchat-badge.svg")));
     const globalHash = assets.hashForAll();
@@ -147,6 +148,21 @@ function buildAppleAssociatedAppsFile(clients) {
             ]
         }
     });
+}
+
+// Android Digital Asset Links. Unlike the Apple file this cannot be restricted to urls with a
+// fragment: Android intent filters never see the fragment, so the app claims the whole host and
+// falls back to opening its home screen for non-permalink urls.
+function buildAndroidAssetLinksFile(clients) {
+    const targets = clients.map(c => c.androidAppLinkTargets).flat().filter(target => !!target);
+    return JSON.stringify(targets.map(target => ({
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+            namespace: "android_app",
+            package_name: target.packageName,
+            sha256_cert_fingerprints: target.sha256CertFingerprints,
+        }
+    })));
 }
 
 async function buildCss(entryPath, targetDir, assets) {

@@ -44,6 +44,22 @@ export class HealthChat {
             "6G37K72W82.ch.healthchat.element"
         ];
     }
+    /**
+     * Android App Links targets, written to /.well-known/assetlinks.json at build time.
+     * The fingerprint is the SHA-256 of the Play app signing certificate (Play Console ->
+     * Setup -> App signing), not the upload certificate. Keep in sync with the same file
+     * served by app.healthchat.ch (element-web fork, apps/web/res/.well-known/assetlinks.json).
+     */
+    get androidAppLinkTargets() {
+        return [
+            {
+                packageName: "ch.healthchat.element",
+                sha256CertFingerprints: [
+                    "8A:FC:64:57:9F:5A:BA:4F:53:39:94:72:8E:30:39:08:06:C8:68:6A:ED:61:76:58:BF:4B:AC:4B:67:25:5C:FD"
+                ],
+            },
+        ];
+    }
     get name() { return "HealthChat"; }
     get description() { return 'Secure communication for healthcare.'; }
     get homepage() { return "https://healthchat.ch"; }
