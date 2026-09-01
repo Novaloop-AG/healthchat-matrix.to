@@ -85,6 +85,11 @@ export class HealthChat {
 
         if ((link.kind === LinkKind.Event || link.kind === LinkKind.Room) && link.servers.length > 0) {
             fragmentPath += '?' + link.servers.map(server => `via=${encodeURIComponent(server)}`).join('&');
+        } else if (link.kind === LinkKind.User) {
+            // The web app only opens/creates the DM when action=chat is present; without it
+            // #/user/<id> renders the profile card. The native apps parse and discard this
+            // param, so it is safe to emit on every platform.
+            fragmentPath += '?action=chat';
         }
 
         const isWebPlatform = platform === Platform.DesktopWeb || platform === Platform.MobileWeb;
